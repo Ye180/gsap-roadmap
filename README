@@ -1,0 +1,19 @@
+# GSAP Roadmap
+
+## Installation
+
+```bash
+npm install
+```
+
+## Démarrage
+
+```bash
+npm start
+```
+
+## Utilisation avancée de gsap.set()
+
+```javascript
+gsap.set(".bloc", { scale: 0.5, opacity: 0 });
+```

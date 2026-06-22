@@ -1,23 +1,40 @@
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+const galleryItems = gsap.utils.toArray(".gallery-item");
+const resetButton = document.getElementById("resetButton");
+const animateButton = document.getElementById("animateButton");
 
-gsap.registerPlugin(ScrollTrigger); //Enregistre le plugin pour qu'il soit utilisable par gsap
+// Fonction pour initialiser les images aléatoirement et les masquer
+function setupGallery() {
+	gsap.set(galleryItems, {
+		x: function () {
+			return Math.random() * (window.innerWidth - 100);
+		}, // Position X aléatoire
+		y: function () {
+			return Math.random() * (window.innerHeight - 100);
+		}, // Position Y aléatoire
+		rotation: function () {
+			return Math.random() * 360 - 180;
+		}, // Rotation aléatoire de -180 à 180
+		scale: 0, // Taille initiale à 0 pour les masquer
+		opacity: 0, // Opacité initiale à 0 pour les masquer
+		transformOrigin: "center center", // Point d'origine de la transformation
+	});
+}
 
-gsap.to(".boite", {
-	duration: 1,
-	x: 200,
-	ease: Power1.inOut,
-	scrollTrigger: {
-		trigger: ".boite",
-		start: "top center",
-	},
-});
+// Fonction pour animer les images
+function animateGallery() {
+	gsap.to(galleryItems, {
+		duration: 1,
+		scale: 1, // Animer à une taille normale
+		opacity: 1, // Animer à une opacité normale
+		rotation: 0, // Animer à une rotation de 0
+		stagger: 0.1, // Décalage de 0.1 seconde entre chaque image
+		ease: "back.out(1.7)", // Un easing rebondissant
+	});
+}
 
-gsap.fromTo(
-	".another-element",
-	{
-		opacity: 0,
-		y: 50,
-	},
-	{ opacity: 1, y: 0, duration: 0.8, delay: 0.5 },
-);
+// Initialisation de la galerie au chargement de la page
+setupGallery();
+
+// Écouteurs d'événements pour les boutons
+resetButton.addEventListener("click", setupGallery);
+animateButton.addEventListener("click", animateGallery);
